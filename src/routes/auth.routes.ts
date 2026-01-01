@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { AUTH_CONFIG } from '../config/auth.config';
 
@@ -57,14 +57,15 @@ const router = Router();
  *       401:
  *         description: Invalid credentials
  */
-router.post('/login', (req, res) => {
+router.post('/login', (req: Request, res: Response): void => {
     const { username, password } = req.body;
 
     if (!username || !password) {
-        return res.status(400).json({
+        res.status(400).json({
             success: false,
             message: 'Username and password are required',
         });
+        return;
     }
 
     // Find user in hardcoded credentials
@@ -73,10 +74,11 @@ router.post('/login', (req, res) => {
     );
 
     if (!user) {
-        return res.status(401).json({
+        res.status(401).json({
             success: false,
             message: 'Invalid username or password',
         });
+        return;
     }
 
     // Generate JWT token (expires in 24 hours = 86400 seconds)
@@ -95,7 +97,7 @@ router.post('/login', (req, res) => {
         data: {
             accessToken: token,
             tokenType: 'Bearer',
-            expiresIn: AUTH_CONFIG.jwtExpiresIn,
+            expiresIn: '24h',
             user: {
                 username: user.username,
                 role: user.role,

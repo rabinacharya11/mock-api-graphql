@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { postsService } from '../services/posts.service';
 
-export const getAllPosts = (req: Request, res: Response) => {
+export const getAllPosts = (req: Request, res: Response): void => {
     const { authorId, published } = req.query;
 
     let posts;
@@ -21,15 +21,16 @@ export const getAllPosts = (req: Request, res: Response) => {
     });
 };
 
-export const getPostById = (req: Request, res: Response) => {
+export const getPostById = (req: Request, res: Response): void => {
     const { id } = req.params;
     const post = postsService.findById(id);
 
     if (!post) {
-        return res.status(404).json({
+        res.status(404).json({
             success: false,
             message: 'Post not found',
         });
+        return;
     }
 
     res.json({
@@ -38,7 +39,7 @@ export const getPostById = (req: Request, res: Response) => {
     });
 };
 
-export const createPost = (req: Request, res: Response) => {
+export const createPost = (req: Request, res: Response): void => {
     const { title, content, authorId, tags, published } = req.body;
 
     const newPost = postsService.create({
@@ -50,10 +51,11 @@ export const createPost = (req: Request, res: Response) => {
     });
 
     if (!newPost) {
-        return res.status(400).json({
+        res.status(400).json({
             success: false,
             message: 'Invalid author ID',
         });
+        return;
     }
 
     res.status(201).json({
@@ -63,17 +65,18 @@ export const createPost = (req: Request, res: Response) => {
     });
 };
 
-export const updatePost = (req: Request, res: Response) => {
+export const updatePost = (req: Request, res: Response): void => {
     const { id } = req.params;
     const updates = req.body;
 
     const updatedPost = postsService.update(id, updates);
 
     if (!updatedPost) {
-        return res.status(404).json({
+        res.status(404).json({
             success: false,
             message: 'Post not found',
         });
+        return;
     }
 
     res.json({
@@ -83,15 +86,16 @@ export const updatePost = (req: Request, res: Response) => {
     });
 };
 
-export const deletePost = (req: Request, res: Response) => {
+export const deletePost = (req: Request, res: Response): void => {
     const { id } = req.params;
     const deleted = postsService.delete(id);
 
     if (!deleted) {
-        return res.status(404).json({
+        res.status(404).json({
             success: false,
             message: 'Post not found',
         });
+        return;
     }
 
     res.json({

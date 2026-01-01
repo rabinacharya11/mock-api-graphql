@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { usersService } from '../services/users.service';
 
-export const getAllUsers = (req: Request, res: Response) => {
+export const getAllUsers = (_req: Request, res: Response): void => {
     const users = usersService.findAll();
     res.json({
         success: true,
@@ -10,15 +10,16 @@ export const getAllUsers = (req: Request, res: Response) => {
     });
 };
 
-export const getUserById = (req: Request, res: Response) => {
+export const getUserById = (req: Request, res: Response): void => {
     const { id } = req.params;
     const user = usersService.findById(id);
 
     if (!user) {
-        return res.status(404).json({
+        res.status(404).json({
             success: false,
             message: 'User not found',
         });
+        return;
     }
 
     res.json({
@@ -27,16 +28,17 @@ export const getUserById = (req: Request, res: Response) => {
     });
 };
 
-export const createUser = (req: Request, res: Response) => {
+export const createUser = (req: Request, res: Response): void => {
     const { name, email, age, avatar, role } = req.body;
 
     // Check if email already exists
     const existingUser = usersService.findByEmail(email);
     if (existingUser) {
-        return res.status(400).json({
+        res.status(400).json({
             success: false,
             message: 'Email already exists',
         });
+        return;
     }
 
     const newUser = usersService.create({ name, email, age, avatar, role });
@@ -48,17 +50,18 @@ export const createUser = (req: Request, res: Response) => {
     });
 };
 
-export const updateUser = (req: Request, res: Response) => {
+export const updateUser = (req: Request, res: Response): void => {
     const { id } = req.params;
     const updates = req.body;
 
     const updatedUser = usersService.update(id, updates);
 
     if (!updatedUser) {
-        return res.status(404).json({
+        res.status(404).json({
             success: false,
             message: 'User not found',
         });
+        return;
     }
 
     res.json({
@@ -68,15 +71,16 @@ export const updateUser = (req: Request, res: Response) => {
     });
 };
 
-export const deleteUser = (req: Request, res: Response) => {
+export const deleteUser = (req: Request, res: Response): void => {
     const { id } = req.params;
     const deleted = usersService.delete(id);
 
     if (!deleted) {
-        return res.status(404).json({
+        res.status(404).json({
             success: false,
             message: 'User not found',
         });
+        return;
     }
 
     res.json({

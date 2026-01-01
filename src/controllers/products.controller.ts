@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import { productsService } from '../services/products.service';
 
-export const getAllProducts = (req: Request, res: Response) => {
+export const getAllProducts = (req: Request, res: Response): void => {
     const { category, search } = req.query;
 
     let products;
@@ -21,15 +21,16 @@ export const getAllProducts = (req: Request, res: Response) => {
     });
 };
 
-export const getProductById = (req: Request, res: Response) => {
+export const getProductById = (req: Request, res: Response): void => {
     const { id } = req.params;
     const product = productsService.findById(id);
 
     if (!product) {
-        return res.status(404).json({
+        res.status(404).json({
             success: false,
             message: 'Product not found',
         });
+        return;
     }
 
     res.json({
@@ -38,7 +39,7 @@ export const getProductById = (req: Request, res: Response) => {
     });
 };
 
-export const createProduct = (req: Request, res: Response) => {
+export const createProduct = (req: Request, res: Response): void => {
     const { name, description, price, category, imageUrl, stock } = req.body;
 
     const newProduct = productsService.create({
@@ -57,17 +58,18 @@ export const createProduct = (req: Request, res: Response) => {
     });
 };
 
-export const updateProduct = (req: Request, res: Response) => {
+export const updateProduct = (req: Request, res: Response): void => {
     const { id } = req.params;
     const updates = req.body;
 
     const updatedProduct = productsService.update(id, updates);
 
     if (!updatedProduct) {
-        return res.status(404).json({
+        res.status(404).json({
             success: false,
             message: 'Product not found',
         });
+        return;
     }
 
     res.json({
@@ -77,15 +79,16 @@ export const updateProduct = (req: Request, res: Response) => {
     });
 };
 
-export const deleteProduct = (req: Request, res: Response) => {
+export const deleteProduct = (req: Request, res: Response): void => {
     const { id } = req.params;
     const deleted = productsService.delete(id);
 
     if (!deleted) {
-        return res.status(404).json({
+        res.status(404).json({
             success: false,
             message: 'Product not found',
         });
+        return;
     }
 
     res.json({

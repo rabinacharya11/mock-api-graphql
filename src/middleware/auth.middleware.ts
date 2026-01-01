@@ -13,14 +13,15 @@ export const authMiddleware = (
     req: AuthRequest,
     res: Response,
     next: NextFunction
-) => {
+): void => {
     const authHeader = req.headers.authorization;
 
     if (!authHeader) {
-        return res.status(401).json({
+        res.status(401).json({
             success: false,
             message: 'Access denied. No token provided.',
         });
+        return;
     }
 
     // Extract token from "Bearer <token>" format
@@ -36,8 +37,8 @@ export const authMiddleware = (
 
         req.user = decoded;
         next();
-    } catch (error) {
-        return res.status(401).json({
+    } catch {
+        res.status(401).json({
             success: false,
             message: 'Invalid or expired token.',
         });
