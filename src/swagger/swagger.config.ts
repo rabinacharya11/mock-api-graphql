@@ -10,6 +10,10 @@ export const swaggerDefinition = {
     },
     servers: [
         {
+            url: 'https://mock-server.rabinacharya.info.np',
+            description: 'Production server',
+        },
+        {
             url: 'http://localhost:3000',
             description: 'Development server',
         },
@@ -123,5 +127,5 @@ export const swaggerDefinition = {
 
 export const swaggerOptions = {
     swaggerDefinition,
-    apis: ['./src/routes/*.ts'],
+    apis: ['./dist/routes/*.js', './src/routes/*.ts'],
 };

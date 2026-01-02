@@ -37,21 +37,35 @@ app.get('/', (_req: Request, res: Response) => {
     });
 });
 
-// Swagger documentation
+// Swagger documentation with production-safe options
 const swaggerSpec = swaggerJsdoc(swaggerOptions);
-app.use('/apis/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+const swaggerUiOptions = {
+    explorer: true,
+    swaggerOptions: {
+        url: '/apis/docs/swagger.json',
+    },
+};
+
+// Serve swagger.json
+app.get('/apis/docs/swagger.json', (_req: Request, res: Response) => {
+    res.setHeader('Content-Type', 'application/json');
+    res.send(swaggerSpec);
+});
+
+app.use('/apis/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, swaggerUiOptions));
 
 // REST API routes
 app.use('/apis', apiRoutes);
 
 // Setup function to initialize GraphQL and error handlers
 export const setupApp = async () => {
-    // GraphQL Server
+    // GraphQL Server with embedded Apollo Sandbox
     const apolloServer = new ApolloServer({
         typeDefs,
         resolvers,
         introspection: true,
         plugins: [
+            // Use local default with embed for both dev and production
             ApolloServerPluginLandingPageLocalDefault({
                 embed: true,
                 includeCookies: true,
